@@ -2,7 +2,8 @@
 """Experiment N1: growing order inside one step, stability and rate.
 
 Reproduces Experiment N1 ("growing order inside one step, stability and rate") of the paper
-"Chernoff approximations and Remizov's Problem 30: rates of convergence", Section "Numerical
+"Chernoff approximations on UC_b: an impossibility theorem for finite-reading schemes and an
+exponential rate for a model class of coefficients", Section "Numerical
 experiments" (the symbol suprema are also quoted in the section on necessary conditions).
 
 In-step Richardson family  S(tau) = sum_{j=1}^m c_j^{(m)} R(tau/j)^j  with m = m(tau), where c^{(m)}

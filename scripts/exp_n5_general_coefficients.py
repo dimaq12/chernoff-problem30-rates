@@ -157,7 +157,23 @@ def Fdisc_np(mu, N, j):
 
 
 def divdiff_exp(mu):
-    """Integral over the unit simplex of prod e^{mu_r s_r} = divided difference of e^z (distinct nodes)."""
+    """Integral over the unit simplex of prod e^{mu_r s_r} = divided difference of e^z.
+
+    For well-separated nodes the explicit formula sum_r e^{mu_r} / prod_{s != r} (mu_r - mu_s) is
+    used.  When two nodes are closer than 10^{-dps/4} times the node scale its denominators are
+    tiny and the sum cancels catastrophically, so the divided difference is computed instead as the
+    (k, 0) entry of exp(B), B lower bidiagonal with diagonal mu and unit subdiagonal (Opitz), which
+    is valid for arbitrary, also coinciding, nodes."""
+    scale = max(1, max(abs(x) for x in mu))
+    sep = min((abs(x - y) for r, x in enumerate(mu) for y in mu[r + 1:]), default=mp.inf)
+    if sep < scale * mp.mpf(10) ** (-mp.mp.dps / 4):
+        k = len(mu) - 1
+        B = mp.zeros(k + 1, k + 1)
+        for r, x in enumerate(mu):
+            B[r, r] = x
+            if r > 0:
+                B[r, r - 1] = 1
+        return mp.expm(B)[k, 0]
     tot = mp.mpc(0)
     for r, x in enumerate(mu):
         den = mp.mpc(1)

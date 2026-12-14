@@ -31,7 +31,7 @@ a single laptop core.
 | `exp_n3_dyson_l2.py` | Experiment N3: L^2 Dyson bounds and rates for a = a0 + eps cos x | Dyson ratio <= 0.65. L^2 rate table, e.g. eps = 0.3: 8.8e-3, 3.9e-5, 3.4e-10, 9.6e-16, 5.3e-22 (n = 2..16). Power bound <= 1.011. `--full` adds n = 20 and sublinear depth rules | 45 s |
 | `exp_n4_ucb_weyl.py` | Experiment N4: the UC_b theorem and the Weyl variant (table) | UC_b table (left, R^sharp, plain Weyl) up to n = 8; `--full` goes to n = 12 and the cube-root rule to n = 32. One-step exponents 0.497 / 0.494 / 0.988 / 1.012. Dyson norms <= 2.3% of the bound | 60 s |
 | `exp_n5_general_coefficients.py` | Experiment N5: general coefficient classes (table and items) | All twelve table rows at n = 4 and 8, e.g. cos x, eps = 0.3: 5.75e-5, 4.70e-10. Cube-root rule at n = 32: 6.3e-11, 1.1e-12, 4.5e-8. Lemma margins 2.1, >= 2e7 and 2.6. `--full` computes n up to 16 at 34 digits, the K vs K+3 window checks and the long-jump analysis (several hours) | 45 s |
-| `exp_n6_resonance_free_branch.py` | Experiment N6: the resonance-free branch bound (checks E1-E7) | E1 0.9996 / 0.37 / G_pi = 3.2835. E2 6.2e-8. E3 2.1e-7. E4 2.5e-10. E5 7.1e-5. E6 1.4e-18. E7 slopes -4.4..-5.1 (N = 1) and -3.6..-4.3 (N = 2) | 10 s |
+| `exp_n6_resonance_free_branch.py` | Experiment N6: the resonance-free branch bound (checks E1-E7) | E1 0.9996 / 0.37 / G_pi = 3.2835. E2 6.2e-8. E3 2.1e-7. E4 2.5e-10. E5 7.1e-5. E6 2.4e-18. E7 slopes -4.4..-5.1 (N = 1) and -3.6..-4.3 (N = 2) | 10 s |
 
 ## Notes on agreement with the paper
 

@@ -326,7 +326,8 @@ def per_branch_bound(pc, N, k, m, a0, kappa, G=GPI_PROV):
     K2 = math.e * (2 / PI) * (PI + 2) * G      # e (2/pi) (pi+2) G_pi  (branch lemma, beta = pi/6)
     K2 = max(K2, (PI + 2) * G)
     Lam = 1 / math.cos(BETA)
-    return pc * K2 ** (k + 1) * Lam ** m * budget_closed(m, N, k, a0, kappa)
+    # the per-branch bound of Step 2 of the exponential L^2 theorem carries the prefactor pi/(2e)
+    return pc * (PI / (2 * math.e)) * K2 ** (k + 1) * Lam ** m * budget_closed(m, N, k, a0, kappa)
 
 
 def E6():
@@ -350,7 +351,7 @@ def E6():
         worst = max(worst, float(sup) / b)
         rows.append(dict(a0=a0, m=m, N=N, k=k, sup_E=float(sup), bound=b))
     check("E6_per_branch_theorem_bound", worst <= 1, branches=len(rows), max_ratio=f"{worst:.2e}",
-          paper="14 branches, max ratio 1.4e-18")
+          paper="14 branches, max ratio 2.4e-18")
 
 
 def all_branches(N):

@@ -34,10 +34,19 @@ semigroup law and strong continuity. This file identifies its strong right deriv
 
 ## Scope
 
-Formalized: the strong derivative of `heatSGUCb t c` at `0` on `C²_ucb`, so this core lies in the
-domain of the generator and the generator acts there as `∂² + c`. Not formalized: that `C²_ucb` is a
-core, i.e. that the generator is the closure of `(∂² + c, C²_ucb)`; this is standard semigroup theory
-(bounded perturbation of the heat generator) and is not used by the results above.
+Every statement about `heatSGUCb t c` here assumes `‖c‖ ≤ 1` (for `‖c‖ > 1` the definition of
+`heatSGUCb` falls back to the identity and the statements would have no content). Write `A_c` for the
+generator of the `C₀`-semigroup `heatSGUCb · c` on `UC_b(ℝ)`.
+
+Formalized: for `c ∈ UC_b(ℝ)` with `‖c‖ ≤ 1`, the strong right derivative of `heatSGUCb t c` at `0`
+on `C²_ucb`, i.e. the inclusion `C²_ucb ⊆ D(A_c)` together with `A_c f = f'' + c f` on `C²_ucb`.
+
+Not formalized: the reverse inclusion `D(A_c) ⊆ C²_ucb`, hence `D(A_c) = C²_ucb`, and the fact that
+`C_b^∞(ℝ)` is a core. On paper this is short: `(λ - ∂²)⁻¹ h = (2√λ)⁻¹ e^{-√λ|·|} * h` maps `UC_b(ℝ)`
+onto `C²_ucb` with norm `1/λ`, so for `λ > 1` the operator `λ - ∂² - c` maps `C²_ucb` onto `UC_b(ℝ)`;
+since `λ - A_c` is injective for `λ` above the growth bound `1`, the inclusion proved here forces
+equality of the domains. Mollification shows that `C_b^∞(ℝ)` is a core. These facts are not used by
+the results of this file.
 -/
 
 namespace RemizovProblem30Generator
@@ -671,12 +680,14 @@ theorem tendsto_heatSGUCb_generator_free (f f₂ : ucb) (hf : ContDiff ℝ 2 ⇑
 /-- **Remizov's Problem 30 on `UC_b(ℝ)`, with the semigroup structure of the defeating
 coefficient.** Let `t > 0`, let `D ⊆ UC_b(ℝ)` be dense in `UC_b(ℝ)` (fixed before the coefficient),
 and let `Y n f c` read `c ∈ UC_b` at finitely many points for each `n`, `f`. Then there are
-`f ∈ D` and `c ∈ UC_b(ℝ)`, `‖c‖ ≤ 1/2`, such that
+`f ∈ D` and `c ∈ UC_b(ℝ)`, `‖c‖ ≤ 1/2` (in particular `‖c‖ ≤ 1`, the range in which
+`heatSGUCb t c` is the Dyson semigroup), such that
 * `limsup |(e^{tL_c} f)(0) − Y n f c| / ψ n = ∞`, where `e^{tL_c} = heatSGUCb t c` is
 * a semigroup of bounded operators on `UC_b(ℝ)`,
 * strongly continuous at `0`, and
 * has strong right derivative `f'' + c f` at `0` on every `C²` function `f ∈ UC_b(ℝ)` with
-  `f'' ∈ UC_b(ℝ)`. -/
+  `f'' ∈ UC_b(ℝ)`, so that `C²_ucb ⊆ D(A_c)` and `A_c = ∂² + c` there (the reverse inclusion
+  `D(A_c) ⊆ C²_ucb` is not part of this statement). -/
 theorem exists_ucb_coeff_not_rate_dense_with_generator {t : ℝ} (ht : 0 < t)
     (D : Set (ℝ →ᵇ ℝ)) (hDu : D ⊆ ucb) (hD : ∀ g ∈ ucb, ∀ ε > 0, ∃ f ∈ D, dist f g < ε)
     (Y : ℕ → (ℝ →ᵇ ℝ) → (ℝ →ᵇ ℝ) → ℝ) (Q : ℕ → (ℝ →ᵇ ℝ) → (ℝ →ᵇ ℝ) → Finset ℝ)

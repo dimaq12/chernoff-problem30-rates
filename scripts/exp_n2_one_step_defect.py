@@ -2,7 +2,8 @@
 """Experiment N2: the one-step defect and half-order scaling.
 
 Reproduces Experiment N2 ("the one-step defect and half-order scaling") of the paper
-"Chernoff approximations and Remizov's Problem 30: rates of convergence", Section "Numerical
+"Chernoff approximations on UC_b: an impossibility theorem for finite-reading schemes and an
+exponential rate for a model class of coefficients", Section "Numerical
 experiments", together with the j-step ratio quoted in the remarks after the half-order theorem
 (Theorem "sqrt-h": lim h^{-1/2} ||R(h) - e^{hL}|| = (1 + 4e^{-3/2})/(2 sqrt(pi)) sup|a'|/sqrt(a)).
 

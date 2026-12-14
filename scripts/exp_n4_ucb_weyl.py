@@ -491,7 +491,7 @@ def main():
                 J0 += val
             s -= J0 / Q
         maxre = max(mp.re(x_) for x_ in mu)
-        bound = 6.106 * sqrt(m) * 2.0 ** (-m) / factorial(m) * 2 ** (N - k) * (2 * C1) ** (k + 1) * mp.e ** maxre
+        bound = 6.108 * sqrt(m) * 2.0 ** (-m) / factorial(m) * 2 ** (N - k) * (2 * C1) ** (k + 1) * mp.e ** maxre
         worst = max(worst, float(abs(s) / bound))
     check("U3 complex circle lemma", worst <= 1, cases=70, max_err_over_bound=f"{worst:.2e}")
 
