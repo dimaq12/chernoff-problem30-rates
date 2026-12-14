@@ -30,6 +30,9 @@ telescoping lemmas come from `RemizovProblem30Core`.
   on `|u| = r ≥ 2`.
 * `hermite_richardson_bound_prod`: `|∑ c_j F(1/j) − F(0)| ≤ M/∏_j(jr − 1)` (`r > 1`);
   `hermite_richardson_bound`: `≤ 2^m M/(m! r^m)` (`r ≥ 2`), where `|F| ≤ M` on `|u| = r`.
+* `prod_two_sub_inv_sq_mul_ge`, `prod_two_sub_inv_ge`: `∏_{j=1}^m (2 − 1/j) ≥ 2^m/(2√m)`;
+  `hermite_richardson_bound_circle_two`: at `r = 2`,
+  `|∑ c_j F(1/j) − F(0)| ≤ 2√m 2^{−m} M/m!` (`m ≥ 1`).
 
 ## 3. Carlson-type `L¹` bound
 * `integral_abs_le_weighted`: if `h, xh ∈ L²(ℝ)` then `h ∈ L¹` and
@@ -324,6 +327,87 @@ theorem hermite_richardson_bound (m : ℕ) {r : ℝ} (hr : 2 ≤ r) {F : ℂ →
         div_le_div_of_nonneg_left hM0 hpos (factorial_mul_pow_div_le_prod m hr)
     _ = 2 ^ m * M / ((m.factorial : ℝ) * r ^ m) := by
         have := m.factorial_pos
+        field_simp
+
+/-- `(∏_{j=1}^m (2 − 1/j))² · m ≥ 4^m/4` for `m ≥ 1` (induction; the step is
+`(2m+1)² ≥ 4m(m+1)`). -/
+theorem prod_two_sub_inv_sq_mul_ge (m : ℕ) (hm : 1 ≤ m) :
+    4 ^ m / 4 ≤ (∏ j ∈ Finset.Icc 1 m, (2 - 1 / (j : ℝ))) ^ 2 * m := by
+  induction m, hm using Nat.le_induction with
+  | base => norm_num
+  | succ m hm ih =>
+    rw [Finset.prod_Icc_succ_top (by omega)]
+    set P := ∏ j ∈ Finset.Icc 1 m, (2 - 1 / (j : ℝ))
+    have hmR : (1 : ℝ) ≤ m := by exact_mod_cast hm
+    have hm0 : (0 : ℝ) < m := by linarith
+    have hfac : (2 - 1 / ((m + 1 : ℕ) : ℝ)) = (2 * m + 1) / (m + 1) := by
+      push_cast; field_simp; ring
+    rw [hfac]
+    push_cast
+    have hkey : (4 : ℝ) * m * (m + 1) ≤ (2 * m + 1) ^ 2 := by nlinarith
+    have hP2 : 0 ≤ P ^ 2 := sq_nonneg P
+    rw [mul_pow, div_pow, pow_succ]
+    have hm1 : (0 : ℝ) < m + 1 := by linarith
+    rw [show P ^ 2 * ((2 * (m : ℝ) + 1) ^ 2 / (m + 1) ^ 2) * (m + 1)
+        = P ^ 2 * (2 * m + 1) ^ 2 / (m + 1) by field_simp]
+    rw [le_div_iff₀ hm1]
+    calc (4 : ℝ) ^ m * 4 / 4 * (m + 1) = 4 * (4 ^ m / 4) * (m + 1) := by ring
+      _ ≤ 4 * (P ^ 2 * m) * (m + 1) := by gcongr
+      _ = P ^ 2 * (4 * m * (m + 1)) := by ring
+      _ ≤ P ^ 2 * (2 * m + 1) ^ 2 := by gcongr
+
+/-- `∏_{j=1}^m (2 − 1/j) ≥ 2^m/(2√m)` for `m ≥ 1`. -/
+theorem prod_two_sub_inv_ge (m : ℕ) (hm : 1 ≤ m) :
+    2 ^ m / (2 * Real.sqrt m) ≤ ∏ j ∈ Finset.Icc 1 m, (2 - 1 / (j : ℝ)) := by
+  set Q := ∏ j ∈ Finset.Icc 1 m, (2 - 1 / (j : ℝ))
+  have hQ : 0 ≤ Q := Finset.prod_nonneg fun j hj => by
+    have : (1 : ℝ) ≤ j := by exact_mod_cast (Finset.mem_Icc.mp hj).1
+    have : 1 / (j : ℝ) ≤ 1 := by rw [div_le_one (by linarith)]; exact this
+    linarith
+  have hmR : (0 : ℝ) < m := by exact_mod_cast hm
+  have hs : 0 < Real.sqrt m := Real.sqrt_pos.mpr hmR
+  have h := prod_two_sub_inv_sq_mul_ge m hm
+  have hsq : (Real.sqrt m) ^ 2 = m := Real.sq_sqrt hmR.le
+  rw [div_le_iff₀ (by positivity)]
+  have h4 : (4 : ℝ) ^ m = (2 ^ m) ^ 2 := by rw [← pow_mul, mul_comm, pow_mul]; norm_num
+  have h1 : ((2 : ℝ) ^ m) ^ 2 ≤ (Q * (2 * Real.sqrt m)) ^ 2 := by
+    have : (Q * (2 * Real.sqrt m)) ^ 2 = 4 * (Q ^ 2 * m) := by rw [mul_pow, mul_pow, hsq]; ring
+    rw [this, ← h4]; linarith
+  exact (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).mp h1
+
+/-- `∏_{j=1}^m (2j − 1) = m! ∏_{j=1}^m (2 − 1/j)`. -/
+lemma prod_two_mul_sub_one_eq (m : ℕ) :
+    ∏ j ∈ Finset.Icc 1 m, ((j : ℝ) * 2 - 1)
+      = (m.factorial : ℝ) * ∏ j ∈ Finset.Icc 1 m, (2 - 1 / (j : ℝ)) := by
+  rw [← prod_Icc_natCast_eq_factorial, ← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl fun j hj => ?_
+  have : (j : ℝ) ≠ 0 := by
+    have : 1 ≤ j := (Finset.mem_Icc.mp hj).1
+    positivity
+  field_simp
+
+/-- **Hermite–Richardson bound on the circle `|u| = 2`** (Lemma 1.4 at `r = 2`): for `m ≥ 1`,
+`F` holomorphic on `|u| ≤ 2` and `|F| ≤ M` on `|u| = 2`,
+`|∑_{j=1}^m c_j F(1/j) − F(0)| ≤ 2√m · 2^{−m} · M / m!`. -/
+theorem hermite_richardson_bound_circle_two (m : ℕ) (hm : 1 ≤ m) {F : ℂ → ℂ}
+    (hF : DifferentiableOn ℂ F (Metric.closedBall 0 2)) {M : ℝ}
+    (hM : ∀ z ∈ Metric.sphere (0 : ℂ) 2, ‖F z‖ ≤ M) :
+    ‖∑ j ∈ Finset.Icc 1 m, (rich1Weight m j : ℂ) * F ((j : ℂ)⁻¹) - F 0‖
+      ≤ 2 * Real.sqrt m * M / (2 ^ m * (m.factorial : ℝ)) := by
+  have hM0 : 0 ≤ M := by
+    refine (norm_nonneg _).trans (hM (2 : ℂ) ?_)
+    rw [mem_sphere_zero_iff_norm]; norm_num
+  refine (hermite_richardson_bound_prod m (by norm_num : (1 : ℝ) < 2) hF hM).trans ?_
+  rw [prod_two_mul_sub_one_eq]
+  have hQ := prod_two_sub_inv_ge m hm
+  have hmR : (0 : ℝ) < m := by exact_mod_cast hm
+  have hs : 0 < Real.sqrt m := Real.sqrt_pos.mpr hmR
+  have hf : (0 : ℝ) < m.factorial := by exact_mod_cast m.factorial_pos
+  have hpos : 0 < 2 ^ m / (2 * Real.sqrt m) := by positivity
+  calc M / ((m.factorial : ℝ) * ∏ j ∈ Finset.Icc 1 m, (2 - 1 / (j : ℝ)))
+      ≤ M / ((m.factorial : ℝ) * (2 ^ m / (2 * Real.sqrt m))) := by
+        gcongr
+    _ = 2 * Real.sqrt m * M / (2 ^ m * (m.factorial : ℝ)) := by
         field_simp
 
 end Hermite

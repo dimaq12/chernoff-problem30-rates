@@ -8,7 +8,7 @@ set_option linter.unusedSectionVars false
 /-!
 # Vedenin's Hypothesis 1 on trigonometric polynomials
 
-`article27` (Remizov, "approximation subspaces"), §3: for the heat equation `u_t = a² u_xx` on
+Remizov's note on approximation subspaces, §3: for the heat equation `u_t = a² u_xx` on
 `UC_b(ℝ)` the semigroup is given by the Poisson integral
 `(e^{tL} u₀)(x) = ∫ Φ(x − y, t) u₀(y) dy`, `Φ(x, t) = (2a√(πt))⁻¹ exp(−x²/(4a²t))`; Remizov's
 Chernoff function is `G(t)f = ¼ f(x + 2a√t) + ¼ f(x − 2a√t) + ½ f(x)` and Vedenin's is
@@ -379,7 +379,7 @@ theorem remizov_cos_not_order_two (a t : ℝ) (ha : 0 < a) (ht : 0 < t) (hat : a
   rw [div_lt_iff₀ hc0] at h3
   nlinarith
 
-/-- **Vedenin's Hypothesis 1 (`article27`), on trigonometric polynomials.** For the heat equation
+/-- **Vedenin's Hypothesis 1, on trigonometric polynomials.** For the heat equation
 `u_t = a² u_xx` (`a > 0`) and `T ≥ 0`:
 1. Vedenin's function `S` has order `1/n²` on every trigonometric polynomial
    `f = ∑_{k∈s} c_k e^{ikx}`, uniformly for `t ∈ [0, T]` and in sup-norm over `x`, with the

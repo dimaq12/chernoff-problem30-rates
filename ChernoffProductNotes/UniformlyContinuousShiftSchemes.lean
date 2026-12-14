@@ -619,7 +619,7 @@ end FunctionSpace
 section Vedenin
 open BoundedContinuousFunction
 
-/-! ## Part II. The Vedenin–Remizov constant `1/15` (`article27`, Hypothesis 1) -/
+/-! ## Part II. The Vedenin–Remizov constant `1/15` (Vedenin's Hypothesis 1) -/
 
 /-- Lagrange form of Taylor's theorem with all coefficients as iterated derivatives. -/
 theorem taylor_lagrange {f : ℝ → ℝ} {n : ℕ} (hf : ContDiff ℝ (n + 1) f) {x y : ℝ} (hxy : x ≠ y) :
@@ -748,7 +748,7 @@ theorem vedeninOp_fourier_mode (a k t x : ℝ) (ht : 0 ≤ t) :
   push_cast
   ring
 
-/-- **The Vedenin–Remizov constant `1/15`** (`article27`, Hypothesis 1). For `0 ≤ u ≤ 1`,
+/-- **The Vedenin–Remizov constant `1/15`** (Vedenin's Hypothesis 1). For `0 ≤ u ≤ 1`,
 `|vedeninSymbol u − e^{−u} − u³/15| ≤ u⁴/15`: Vedenin's Chernoff function matches the heat
 semigroup through order `u²` and its first defect is exactly `+u³/15`, i.e.
 `S(t) − e^{t a²∂²} = −(1/15) a⁶ t³ ∂⁶ + O(t⁴)`. -/

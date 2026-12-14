@@ -347,7 +347,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms RemizovProblem30Core.sum_rich1Weight_mul_inv_pow
 #print axioms RemizovProblem30Core.sum_rich1Weight_mul_inv_pow_eq
 
--- RemizovProblem30ExpLayer (18 declarations)
+-- RemizovProblem30ExpLayer (20 declarations)
 #print axioms RemizovProblem30ExpLayer.defect_le_linear
 #print axioms RemizovProblem30ExpLayer.depthLin
 #print axioms RemizovProblem30ExpLayer.depthLin.eq_1
@@ -358,6 +358,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms RemizovProblem30ExpLayer.exp_rate_of_branch_bounds
 #print axioms RemizovProblem30ExpLayer.exp_rate_of_defect
 #print axioms RemizovProblem30ExpLayer.exp_rate_of_defect_bdd
+#print axioms RemizovProblem30ExpLayer.exp_rate_of_defect_full_interval
 #print axioms RemizovProblem30ExpLayer.gaussian_monomial_sup_bound
 #print axioms RemizovProblem30ExpLayer.gaussian_monomial_sup_bound_sharp
 #print axioms RemizovProblem30ExpLayer.kernel_norm_ge_sector
@@ -365,6 +366,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms RemizovProblem30ExpLayer.norm_pow_le_of_sub
 #print axioms RemizovProblem30ExpLayer.one_le_depthLin
 #print axioms RemizovProblem30ExpLayer.one_step_assembly_exp
+#print axioms RemizovProblem30ExpLayer.one_step_assembly_exp_offset
 #print axioms RemizovProblem30ExpLayer.pow_sub_mul_pow_div_factorial_le_exp
 
 -- RemizovProblem30HeatInputs (63 declarations)
@@ -449,7 +451,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms RemizovProblem30Partial.rateSet_eventually_iff
 #print axioms RemizovProblem30Partial.superGeometric_rate
 
--- RemizovProblem30Positive (31 declarations)
+-- RemizovProblem30Positive (35 declarations)
 #print axioms RemizovProblem30Positive.abs_le_weighted
 #print axioms RemizovProblem30Positive.carlson_L1_sq
 #print axioms RemizovProblem30Positive.carlson_of_plancherel
@@ -459,6 +461,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms RemizovProblem30Positive.exists_rpow_le_two_pow
 #print axioms RemizovProblem30Positive.factorial_mul_pow_div_le_prod
 #print axioms RemizovProblem30Positive.hermite_richardson_bound
+#print axioms RemizovProblem30Positive.hermite_richardson_bound_circle_two
 #print axioms RemizovProblem30Positive.hermite_richardson_bound_prod
 #print axioms RemizovProblem30Positive.hermite_richardson_identity
 #print axioms RemizovProblem30Positive.integrable_inv_one_add_div_sq
@@ -475,6 +478,9 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms RemizovProblem30Positive.one_le_depth
 #print axioms RemizovProblem30Positive.one_step_assembly
 #print axioms RemizovProblem30Positive.prod_Icc_natCast_eq_factorial
+#print axioms RemizovProblem30Positive.prod_two_mul_sub_one_eq
+#print axioms RemizovProblem30Positive.prod_two_sub_inv_ge
+#print axioms RemizovProblem30Positive.prod_two_sub_inv_sq_mul_ge
 #print axioms RemizovProblem30Positive.rate_of_branch_bounds
 #print axioms RemizovProblem30Positive.rate_of_defect
 #print axioms RemizovProblem30Positive.rich1Weight_eq_prod
