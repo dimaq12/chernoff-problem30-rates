@@ -5,7 +5,7 @@
 Author: Dmitry Serikov (dmitry.serikoff@gmail.com) · Repository: https://github.com/dimaq12/chernoff-problem30-rates · Zenodo DOI: [10.5281/zenodo.25173377](https://doi.org/10.5281/zenodo.25173377) (all versions: [10.5281/zenodo.25173376](https://doi.org/10.5281/zenodo.25173376))
 
 Lean 4 formalisation accompanying the paper
-[*Chernoff approximations on $UC_b$: an impossibility theorem for finite-reading schemes and an exponential rate for a model class of coefficients*](paper/chernoff_problem30_rates.pdf).
+[*Chernoff approximations on $UC_b$: an impossibility theorem for finite-reading schemes and an exponential rate for a model class of coefficients*](paper/chernoff_problem30_rates.pdf) ([Russian edition](paper/chernoff_problem30_rates_ru.pdf)).
 
 Let $(Lf)(x) = a(x) f''(x) + b(x) f'(x) + c(x) f(x)$ on the Banach space $UC_b(\mathbb R)$ with the
 uniform norm, $a(x) \ge a_0 > 0$. Problem 30 of Madou, Remizov and Vafadar (arXiv:2410.00416) asks
@@ -20,7 +20,7 @@ by the Dyson series, including its semigroup law, global Lipschitz smoothing in 
 bounded linear operators on $UC_b(\mathbb R)$ with norm at most $e^t$ (for $\|c\|_\infty \le 1$). *Positive side:* for $a = a_0 + \varepsilon\cos x$,
 $b = c = 0$, an explicit family $S(\tau)$ of growing order (strongly continuous at $\tau=0$ and
 piecewise constant in $m(\tau)=\lfloor\kappa/\tau\rfloor$ for $\tau>0$, with jumps at
-$\tau=\kappa/k$) converges at the rate
+$\tau=\kappa/k$ for integers $k\ge 5$) converges at the rate
 $C n^{5/2} 2^{-\kappa n/t}$; the abstract assembly layer of this proof is formalised, the
 Fourier/Hermite–Genocchi estimates are proved in the paper.
 
@@ -80,7 +80,7 @@ All 764 entries depend at most on the standard axioms `propext`, `Classical.choi
 | `ChernoffProductNotes.lean` | root file importing all modules |
 | `AxiomAudit.lean` | `#print axioms` for every public declaration |
 | `scripts/` | Python scripts reproducing the numerical experiments of the paper (see `scripts/README.md`) |
-| `paper/chernoff_problem30_rates.tex`, `.pdf` | the paper |
+| `paper/chernoff_problem30_rates.tex`, `.pdf` (`_ru.tex`, `_ru.pdf`) | the paper (English and Russian editions) |
 
 The modules are the minimal set closed under `import` containing the modules cited in the
 paper.
