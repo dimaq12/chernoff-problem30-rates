@@ -33,6 +33,10 @@ Fourier/Hermite–Genocchi estimates are proved in the paper.
 | invariance of $UC_b(\mathbb R)$ | `RemizovProblem30UCbSemigroup.heatSGBounded_mem_ucb` |
 | semigroup law on $UC_b(\mathbb R)$ (bounded linear operators) | `RemizovProblem30UCbSemigroup.heatSGUCb_add` |
 | strong continuity ($C_0$) on $UC_b(\mathbb R)$ | `RemizovProblem30UCbSemigroup.tendsto_heatSGUCb_zero` |
+| strong derivative $t^{-1}(e^{tL_c}f-f)\to f''+cf$ in $UC_b(\mathbb R)$ for $f \in C^2$ with $f, f'' \in UC_b$ ($c \in UC_b$, $\|c\|\le 1$) | `RemizovProblem30Generator.tendsto_heatSGUCb_generator_ucb` |
+| impossibility together with semigroup law, $C_0$ and generator of the defeating coefficient | `RemizovProblem30Generator.exists_ucb_coeff_not_rate_dense_with_generator` |
+| extrapolation analyticity threshold $h_*=\pi^2/(4t\xi^2)$ for Remizov's function | `ChernoffProductNotes.RemizovExtrapolationThreshold.analyticAt_log_symbol_div` |
+| band-limited positivity iff $n>4tK^2/\pi^2$ | `ChernoffProductNotes.RemizovExtrapolationThreshold.chernoff_product_threshold_iff` |
 | rate sets are everything or meagre | `RemizovProblem30Partial.rateSet_eq_univ_or_isMeagre` |
 | superfast rates force infinite tangency | `ChernoffProductNotes.ChernoffSuperfastTangencyUnbounded.superfast_forces_infinite_tangency` |
 | sharp rate of fixed-depth Richardson extrapolation | `ChernoffProductNotes.ChernoffSuperfastTangency.richardson_exact_rate` |
@@ -43,8 +47,8 @@ Fourier/Hermite–Genocchi estimates are proved in the paper.
 
 Declarations are given by their full names; the modules for Problem 30 use the top-level
 namespaces `RemizovProblem30Core`, `RemizovProblem30HeatInputs`, etc. The appendix of the paper
-lists the module and declarations of every statement marked "Lean". The identification of the generator of this $C_0$-semigroup with
-the closure of $\partial^2 + c$ on $C_b^\infty(\mathbb R)$ is classical (Dyson–Phillips) and is not formalised.
+lists the module and declarations of every statement marked "Lean". The action of the generator on $C^2$ functions with $f, f'' \in UC_b(\mathbb R)$ is formalised; the
+description of the full generator domain as a closure is classical (Dyson–Phillips) and is not formalised.
 
 ## Building
 
@@ -60,14 +64,14 @@ The axiom audit prints the axioms of every public theorem and definition of the 
 lake env lean AxiomAudit.lean
 ```
 
-All 699 entries depend at most on the standard axioms `propext`, `Classical.choice` and
+All 764 entries depend at most on the standard axioms `propext`, `Classical.choice` and
 `Quot.sound`; there is no `sorry` and no use of `native_decide` (`Lean.ofReduceBool`).
 
 ## Contents
 
 | Path | Description |
 |---|---|
-| `ChernoffProductNotes/` | Lean 4 library, 16 modules (namespace `ChernoffProductNotes`) |
+| `ChernoffProductNotes/` | Lean 4 library, 18 modules (namespace `ChernoffProductNotes`) |
 | `ChernoffProductNotes.lean` | root file importing all modules |
 | `AxiomAudit.lean` | `#print axioms` for every public declaration |
 | `scripts/` | Python scripts reproducing the numerical experiments of the paper (see `scripts/README.md`) |
