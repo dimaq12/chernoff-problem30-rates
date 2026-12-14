@@ -1,5 +1,9 @@
 # Chernoff approximations on $UC_b(\mathbb R)$: Remizov's Problem 30
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25173377.svg)](https://doi.org/10.5281/zenodo.25173377)
+
+Author: Dmitry Serikov (dmitry.serikoff@gmail.com) · Repository: https://github.com/dimaq12/chernoff-problem30-rates · Zenodo DOI: [10.5281/zenodo.25173377](https://doi.org/10.5281/zenodo.25173377) (all versions: [10.5281/zenodo.25173376](https://doi.org/10.5281/zenodo.25173376))
+
 Lean 4 formalisation accompanying the paper
 [*Chernoff approximations on $UC_b$: an impossibility theorem for finite-reading schemes and an exponential rate for a model class of coefficients*](paper/chernoff_problem30_rates.pdf).
 
