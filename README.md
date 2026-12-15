@@ -18,7 +18,7 @@ error is not $O(\psi(n))$. This is formalised for the semigroup $e^{t(\partial^2
 by the Dyson series, including its semigroup law, global Lipschitz smoothing in $x$ for $t > 0$
 (hence invariance of $UC_b(\mathbb R)$), and its extension to a strongly continuous semigroup of
 bounded linear operators on $UC_b(\mathbb R)$ with norm at most $e^t$ (for $\|c\|_\infty \le 1$). *Positive side:* for $a = a_0 + \varepsilon\cos x$,
-$b = c = 0$, an explicit family $S(\tau)$ of growing order (strongly continuous at $\tau=0$ and
+$b = c = 0$, $|\varepsilon|\le 5\cdot10^{-4}a_0\min(1,\sqrt{a_0})$, an explicit family $S(\tau)$ of growing order (strongly continuous at $\tau=0$ and
 piecewise constant in $m(\tau)=\lfloor\kappa/\tau\rfloor$ for $\tau>0$, with jumps at
 $\tau=\kappa/k$ for integers $k\ge 5$) converges at the rate
 $C n^{5/2} 2^{-\kappa n/t}$; the abstract assembly layer of this proof is formalised, the
@@ -40,7 +40,7 @@ Fourier/Hermite–Genocchi estimates are proved in the paper.
 | extrapolation analyticity threshold $h_*=\pi^2/(4t\xi^2)$ for Remizov's function | `ChernoffProductNotes.RemizovExtrapolationThreshold.analyticAt_log_symbol_div` |
 | band-limited positivity iff $n>4tK^2/\pi^2$ | `ChernoffProductNotes.RemizovExtrapolationThreshold.chernoff_product_threshold_iff` |
 | rate sets are everything or meagre | `RemizovProblem30Partial.rateSet_eq_univ_or_isMeagre` |
-| superfast rates force infinite tangency | `ChernoffProductNotes.ChernoffSuperfastTangencyUnbounded.superfast_forces_infinite_tangency` |
+| superfast rates force infinite tangency (for families with asymptotic jets on a smooth invariant domain) | `ChernoffProductNotes.ChernoffSuperfastTangencyUnbounded.superfast_forces_infinite_tangency` |
 | sharp rate of fixed-depth Richardson extrapolation | `ChernoffProductNotes.ChernoffSuperfastTangency.richardson_exact_rate` |
 | assembly layer of the positive result | `RemizovProblem30Positive.one_step_assembly` |
 | exponential-depth assembly | `RemizovProblem30ExpLayer.one_step_assembly_exp` |
